@@ -69,7 +69,7 @@ footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px}
     <h2>সর্বশেষ আপডেট</h2>
     <div id="posts"></div>
     <div class="empty" id="empty">এই ক্যাটাগরিতে এখন কোনো আপডেট নেই। নতুন আপডেট এলে এখানেই দেখা যাবে।</div>
-    <p class="note">নমুনা তথ্য: ২৯ ডিসেম্বর ২০২৬-এ Alljobs by Teletalk থেকে যাচাই করা স্ন্যাপশট। অটোমেশন চালু হলে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট ও রেজাল্ট নিজে নিজে এখানে যোগ হবে। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
+    <p class="note">অটোমেশন চালু আছে: প্রতি ঘণ্টায় Alljobs by Teletalk থেকে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট নিজে নিজে এখানে আপডেট হয়। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
   </section>
   <aside class="side">
     <div class="card" style="display:block"><h3>🔥 জনপ্রিয় সার্কুলার</h3>
@@ -84,7 +84,7 @@ footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px}
 <footer><div class="wrap">© Protizogy — সরকারি চাকরির আপডেট প্রতিদিন। তথ্যের উৎস: সংশ্লিষ্ট প্রতিষ্ঠান ও Alljobs by Teletalk।</div></footer>
 
 <script>
-const POSTS=[
+let POSTS=[
  {cat:'circular',org:'BIWTC',title:'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশনে Driver পদে নিয়োগ',meta:'পদ: Driver • আবেদন চলমান',deadline:'২৮ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/277?jobId=15884'},
  {cat:'circular',org:'ZPJ',title:'জেলা পরিষদ, জয়পুরহাটে Office Assistant-cum-Computer Typist নিয়োগ',meta:'আবেদন চলমান',deadline:'৩১ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/1047?jobId=15875'},
  {cat:'exam',org:'DLRS',title:'ভূমি রেকর্ড ও জরিপ অধিদপ্তর — অফিস সহায়ক পদের লিখিত পরীক্ষার সময়সূচি',meta:'নোটিশ প্রকাশ: ২৫ নভেম্বর ২০২৬ • আসল পরীক্ষার তারিখ নোটিশের ভেতরে',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
@@ -94,14 +94,16 @@ const POSTS=[
 ];
 const LABEL={circular:'নতুন বিজ্ঞপ্তি',exam:'পরীক্ষার তারিখ',admit:'অ্যাডমিট কার্ড',result:'রেজাল্ট'};
 let filter='all',query='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\/alljobs\.teletalk\.com\.bd\//.test(u||'')?u:'https://alljobs.teletalk.com.bd/';
 function render(){
  const list=POSTS.filter(p=>(filter==='all'||p.cat===filter)&&(!query||(p.title+p.org).toLowerCase().includes(query)));
  document.getElementById('posts').innerHTML=list.map(p=>`
-  <article class="card"><div class="badge">${p.org}</div>
-   <div><span class="pill ${p.cat}">${LABEL[p.cat]}</span>
-   <h3><a href="${p.url}" target="_blank" rel="noopener">${p.title}</a></h3>
-   <div class="meta">${p.meta}</div></div>
-   <div class="deadline"><span class="meta">শেষ তারিখ / অবস্থা</span><b>${p.deadline}</b></div>
+  <article class="card"><div class="badge">${esc(p.org)}</div>
+   <div><span class="pill ${esc(p.cat)}">${esc(LABEL[p.cat]||p.cat)}</span>
+   <h3><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
+   <div class="meta">${esc(p.meta)}</div></div>
+   <div class="deadline"><span class="meta">শেষ তারিখ / অবস্থা</span><b>${esc(p.deadline)}</b></div>
   </article>`).join('');
  document.getElementById('empty').style.display=list.length?'none':'block';
 }
@@ -110,6 +112,10 @@ document.getElementById('filters').addEventListener('click',e=>{if(e.target.data
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setFilter(a.dataset.filter)}));
 document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('q').value.trim().toLowerCase();render();});
 render();
+// Automation data: hourly-updated posts; embedded sample above is the fallback.
+fetch('data/posts.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ if(Array.isArray(data)&&data.length){POSTS=data;render();}
+}).catch(()=>{});
 </script>
 </body>
 </html>
