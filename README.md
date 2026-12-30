@@ -22,7 +22,7 @@ Custom GitHub Actions workflow ব্যবহার করায় GitHub Page
 
 ## অটোমেশন (চালু)
 
-- `.github/workflows/update.yml` প্রতি ঘণ্টায় (cron `17 * * * *`) নিজে নিজে চলে; Actions ট্যাব থেকে **Run workflow** দিয়েও হাতে চালানো যায়।
+- `.github/workflows/update.yml` প্রতি আধা ঘণ্টায় (cron `7,37 * * * *`) নিজে নিজে চলে; Actions ট্যাব থেকে **Run workflow** দিয়েও হাতে চালানো যায়।
 - `scripts/update_jobs.py` (শুধু Python stdlib) Alljobs by Teletalk-এর নিজের ওয়েবসাইট যে public JSON API ব্যবহার করে (`/api/v1/govt-jobs/...`, `/api/v1/notices/list`) সেখান থেকে নতুন সরকারি চাকরির বিজ্ঞপ্তি আর General Notice আনে। নোটিশগুলো কীওয়ার্ড দিয়ে পরীক্ষার তারিখ / অ্যাডমিট কার্ড / রেজাল্ট / বিজ্ঞপ্তি ক্যাটাগরিতে ভাগ হয়।
 - নতুন পোস্ট `data/posts.json`-এ যোগ হয় (ডুপ্লিকেট বাদ, নতুন আগে, সর্বোচ্চ ২০০টি)। ডেটা বদলালে workflow নিজেই commit+push করে একই run-এ GitHub Pages-এ ডিপ্লয় করে।
 - Alljobs থেকে ডেটা আনতে ব্যর্থ হলে স্ক্রিপ্ট error দিয়ে থামে এবং পুরনো `data/posts.json` অক্ষত থাকে — সাইট কখনো খালি হয় না।

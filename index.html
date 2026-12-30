@@ -69,7 +69,7 @@ footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px}
     <h2>সর্বশেষ আপডেট</h2>
     <div id="posts"></div>
     <div class="empty" id="empty">এই ক্যাটাগরিতে এখন কোনো আপডেট নেই। নতুন আপডেট এলে এখানেই দেখা যাবে।</div>
-    <p class="note">অটোমেশন চালু আছে: প্রতি ঘণ্টায় Alljobs by Teletalk থেকে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট নিজে নিজে এখানে আপডেট হয়। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
+    <p class="note">অটোমেশন চালু আছে: প্রতি আধা ঘণ্টায় Alljobs by Teletalk থেকে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট নিজে নিজে এখানে আপডেট হয়। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
   </section>
   <aside class="side">
     <div class="card" style="display:block"><h3>🔥 জনপ্রিয় সার্কুলার</h3>
@@ -112,7 +112,7 @@ document.getElementById('filters').addEventListener('click',e=>{if(e.target.data
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setFilter(a.dataset.filter)}));
 document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('q').value.trim().toLowerCase();render();});
 render();
-// Automation data: hourly-updated posts; embedded sample above is the fallback.
+// Automation data: every-30-minutes-updated posts; embedded sample above is the fallback.
 fetch('data/posts.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
  if(Array.isArray(data)&&data.length){POSTS=data;render();}
 }).catch(()=>{});
