@@ -2,7 +2,7 @@ name: Update Protizogy jobs from Alljobs
 
 on:
   schedule:
-    - cron: '17 * * * *'  # hourly
+    - cron: '7,37 * * * *'  # every 30 minutes
   workflow_dispatch:       # manual run from the Actions tab
 
 permissions:
