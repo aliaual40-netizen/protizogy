@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_FILE = os.path.join(ROOT, "data", "posts.json")
 MAX_POSTS = 200
 MAX_ORGS = 6  # detail fetches per run; keeps requests low (8 total)
-UA = "ProtizogyBot/1.0 (+https://aliaual40-netizen.github.io/protizogy/; hourly job updates)"
+UA = "ProtizogyBot/1.0 (+https://protizogy.github.io/protizogy/; job updates every 30 minutes)"
 DHAKA = timezone(timedelta(hours=6))
 
 BN_MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
@@ -57,6 +57,23 @@ def bn_date(dt):
     return f"{dt.day} {BN_MONTHS[dt.month - 1]} {dt.year}".translate(BN_DIGITS)
 
 
+BN_TO_EN = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+def vacancy_number(job):
+    """Numeric vacancy, or None when unspecified/unparseable."""
+    if job.get("vacancy_not_specific"):
+        return None
+    m = re.search(r"\d+", clean(job.get("vacancy")).translate(BN_TO_EN))
+    return int(m.group()) if m else None
+
+
+def teletalk_url(value):
+    """Only https URLs on teletalk.com.bd (apply sites / files) are kept."""
+    value = clean(value)
+    return value if re.match(r"https://([a-z0-9-]+\.)*teletalk\.com\.bd(/|$)", value) else ""
+
+
 def badge(org_name, short_name=""):
     if short_name:
         return clean(short_name)[:10]
@@ -86,14 +103,26 @@ def circular_posts():
             if job.get("vacancy") and not job.get("vacancy_not_specific"):
                 meta.append(f"শূন্যপদ: {clean(job['vacancy']).translate(BN_DIGITS)}টি")
             meta.append("আবেদন চলমান")
+            start = parse_date(job.get("published_date"))
             posts.append({
                 "id": f"job-{job['id']}",
                 "cat": "circular",
                 "org": badge(org_name, info.get("short_name")),
+                "org_name": org_name,
+                "post_bn": title_bn,
+                "post_en": clean(job.get("job_title")),
+                "vacancy": vacancy_number(job),
                 "title": f"{org_name} — {title_bn} পদে নিয়োগ",
                 "meta": " • ".join(meta),
                 "deadline": bn_date(deadline) if deadline else "অফিসিয়াল বিজ্ঞপ্তি দেখুন",
+                "deadline_iso": deadline.date().isoformat() if deadline else "",
+                "application_start": bn_date(start) if start else "",
                 "url": f"{BASE}/jobs/government/{org['id']}?jobId={job['id']}",
+                # application_site = the org's Teletalk apply site (real API
+                # field). The job API has no circular-PDF field, so pdf_url
+                # stays empty for circulars until Alljobs exposes one.
+                "apply_url": teletalk_url(job.get("application_site")),
+                "pdf_url": "",
                 "date": published.date().isoformat() if published else "",
             })
     return posts
@@ -133,14 +162,22 @@ def notice_posts():
             (f"প্রকাশ: {bn_date(published)}" if published else "Alljobs General Notice")
         if cat == "exam":
             meta += " • আসল পরীক্ষার তারিখ নোটিশের ভেতরে"
+        # attachment is a relative path; the SPA serves files from /media/.
+        att = clean(n.get("attachment")).lstrip("/")
+        att_url = teletalk_url(f"{BASE}/media/{att}") if att else ""
+        desc = clean(re.sub(r"<[^>]+>", " ", str(n.get("description") or "")))
         posts.append({
             "id": f"notice-{n['id']}",
             "cat": cat,
             "org": badge(org_name),
+            "org_name": org_name,
             "title": title,
             "meta": meta,
             "deadline": DEADLINE_LABEL[cat],
             "url": f"{BASE}/general-notices",
+            "pdf_url": att_url if att_url.lower().endswith(".pdf") else "",
+            "attachment_url": att_url,
+            "notice_desc": desc[:300],
             "date": published.date().isoformat() if published else "",
         })
     return posts
@@ -184,8 +221,11 @@ def main():
     counts = {}
     for p in fresh:
         counts[p["cat"]] = counts.get(p["cat"], 0) + 1
+    pdf_count = sum(1 for p in posts if p.get("pdf_url"))
+    big = sum(1 for p in posts if (p.get("vacancy") or 0) > 50)
     print(f"Fetched {len(fresh)} items {counts}; {new_count} new; "
-          f"posts.json now has {len(posts)} posts.")
+          f"posts.json now has {len(posts)} posts "
+          f"({pdf_count} with pdf_url, {big} circulars with vacancy > 50).")
     return 0
 
 
