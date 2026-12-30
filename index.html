@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protizogy — সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট</title>
+<meta name="description" content="Protizogy: বাংলাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্টের আপডেট এক জায়গায়।">
+<style>
+:root{--green:#0a8a4b;--dark:#075e34;--ink:#17211b;--muted:#5c6b62;--line:#e2eae4;--bg:#f7faf7;--red:#d92d20;--amber:#b54708}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px}
+.logo{font-size:28px;font-weight:800;color:var(--green)}.logo span{color:var(--ink)}
+.tag{font-size:12px;color:var(--muted);margin-top:-4px}
+nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;font-weight:600;font-size:15px}
+nav a{padding:6px 2px}nav a:hover{color:var(--green)}
+.hero{background:linear-gradient(120deg,#eaf7ef,#fff);border-bottom:1px solid var(--line)}
+.hero .wrap{padding:36px 16px 28px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 10px}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero p{color:var(--muted);max-width:640px;line-height:1.7;margin:0 0 18px}
+.search{display:flex;gap:8px;max-width:620px}
+.search input{flex:1;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.search button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700;cursor:pointer}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:22px;padding:18px 0 40px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}nav{display:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:14px}
+.badge{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#eaf7ef;color:var(--dark);display:grid;place-items:center;font-weight:800}
+.card h3{margin:2px 0 6px;font-size:18px;line-height:1.45}
+.meta{color:var(--muted);font-size:14px;line-height:1.6}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#eaf7ef;color:var(--dark)}
+.pill.exam{background:#eef4ff;color:#1849a9}.pill.result{background:#fff4e5;color:var(--amber)}.pill.admit{background:#f4ebff;color:#6941c6}
+.deadline{margin-left:auto;text-align:right;flex:0 0 auto}.deadline b{color:var(--red);display:block}
+.side h3{margin:4px 0 12px}.side ol{margin:0;padding-left:20px;line-height:2}
+.note{background:#fff;border:1px dashed var(--green);border-radius:14px;padding:16px;color:var(--muted);line-height:1.7;font-size:14px}
+footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px}
+.empty{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div><div class="logo">P<span>rotizogy</span></div><div class="tag">সরকারি চাকরির বিশ্বস্ত ঠিকানা</div></div>
+  <nav>
+    <a href="#" data-filter="all">হোম</a><a href="#" data-filter="circular">চাকরির সার্কুলার</a>
+    <a href="#" data-filter="exam">পরীক্ষার তারিখ</a><a href="#" data-filter="admit">অ্যাডমিট কার্ড</a>
+    <a href="#" data-filter="result">রেজাল্ট</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>সরকারি চাকরি খুঁজুন <em>সহজে</em>,<br>প্রতিদিনের আপডেট একসাথে</h1>
+  <p>সারাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট — যাচাইকৃত তথ্যসহ Protizogy-তে।</p>
+  <form class="search" id="searchForm"><input id="q" type="search" placeholder="পদ, প্রতিষ্ঠান বা কীওয়ার্ড লিখুন..."><button type="submit">খুঁজুন</button></form>
+  <div class="filters" id="filters">
+    <button class="chip active" data-filter="all">সব আপডেট</button>
+    <button class="chip" data-filter="circular">নতুন বিজ্ঞপ্তি</button>
+    <button class="chip" data-filter="exam">পরীক্ষার তারিখ</button>
+    <button class="chip" data-filter="admit">অ্যাডমিট কার্ড</button>
+    <button class="chip" data-filter="result">রেজাল্ট</button>
+  </div>
+</div></section>
+
+<main class="wrap grid">
+  <section>
+    <h2>সর্বশেষ আপডেট</h2>
+    <div id="posts"></div>
+    <div class="empty" id="empty">এই ক্যাটাগরিতে এখন কোনো আপডেট নেই। নতুন আপডেট এলে এখানেই দেখা যাবে।</div>
+    <p class="note">নমুনা তথ্য: ২৯ ডিসেম্বর ২০২৬-এ Alljobs by Teletalk থেকে যাচাই করা স্ন্যাপশট। অটোমেশন চালু হলে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট ও রেজাল্ট নিজে নিজে এখানে যোগ হবে। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
+  </section>
+  <aside class="side">
+    <div class="card" style="display:block"><h3>🔥 জনপ্রিয় সার্কুলার</h3>
+      <ol><li>প্রাথমিক শিক্ষক নিয়োগ</li><li>বাংলাদেশ ব্যাংক নিয়োগ</li><li>পুলিশ কনস্টেবল নিয়োগ</li><li>NTRCA শিক্ষক নিবন্ধন</li></ol>
+    </div>
+    <div class="card" style="display:block"><h3>কীভাবে আপডেট পাবেন?</h3>
+      <p class="meta">নতুন বিজ্ঞপ্তি এলেই Protizogy-তে ব্লগ আকারে পোস্ট হবে। একই চাকরির পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট এলে ওই পোস্টেই আপডেট যোগ হবে।</p>
+    </div>
+  </aside>
+</main>
+
+<footer><div class="wrap">© Protizogy — সরকারি চাকরির আপডেট প্রতিদিন। তথ্যের উৎস: সংশ্লিষ্ট প্রতিষ্ঠান ও Alljobs by Teletalk।</div></footer>
+
+<script>
+const POSTS=[
+ {cat:'circular',org:'BIWTC',title:'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশনে Driver পদে নিয়োগ',meta:'পদ: Driver • আবেদন চলমান',deadline:'২৮ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/277?jobId=15884'},
+ {cat:'circular',org:'ZPJ',title:'জেলা পরিষদ, জয়পুরহাটে Office Assistant-cum-Computer Typist নিয়োগ',meta:'আবেদন চলমান',deadline:'৩১ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/1047?jobId=15875'},
+ {cat:'exam',org:'DLRS',title:'ভূমি রেকর্ড ও জরিপ অধিদপ্তর — অফিস সহায়ক পদের লিখিত পরীক্ষার সময়সূচি',meta:'নোটিশ প্রকাশ: ২৫ নভেম্বর ২০২৬ • আসল পরীক্ষার তারিখ নোটিশের ভেতরে',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
+ {cat:'exam',org:'DOF',title:'মৎস্য অধিদপ্তর — নিয়োগ পরীক্ষা স্থগিতের নোটিশ',meta:'নোটিশ প্রকাশ: ১৯ নভেম্বর ২০২৬',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
+ {cat:'result',org:'DPP',title:'মুদ্রণ ও প্রকাশনা অধিদপ্তর — লিখিত পরীক্ষার রেজাল্ট',meta:'প্রকাশ: ২ ডিসেম্বর ২০২৬',deadline:'রেজাল্ট দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
+ {cat:'result',org:'RHD',title:'সড়ক ও জনপথ অধিদপ্তর — সিকিউরিটি সুপারভাইজার (গ্রেড-১৫) চূড়ান্ত ফলাফল',meta:'প্রকাশ: ১৮ নভেম্বর ২০২৬',deadline:'রেজাল্ট দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'}
+];
+const LABEL={circular:'নতুন বিজ্ঞপ্তি',exam:'পরীক্ষার তারিখ',admit:'অ্যাডমিট কার্ড',result:'রেজাল্ট'};
+let filter='all',query='';
+function render(){
+ const list=POSTS.filter(p=>(filter==='all'||p.cat===filter)&&(!query||(p.title+p.org).toLowerCase().includes(query)));
+ document.getElementById('posts').innerHTML=list.map(p=>`
+  <article class="card"><div class="badge">${p.org}</div>
+   <div><span class="pill ${p.cat}">${LABEL[p.cat]}</span>
+   <h3><a href="${p.url}" target="_blank" rel="noopener">${p.title}</a></h3>
+   <div class="meta">${p.meta}</div></div>
+   <div class="deadline"><span class="meta">শেষ তারিখ / অবস্থা</span><b>${p.deadline}</b></div>
+  </article>`).join('');
+ document.getElementById('empty').style.display=list.length?'none':'block';
+}
+function setFilter(f){filter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));render();}
+document.getElementById('filters').addEventListener('click',e=>{if(e.target.dataset.filter)setFilter(e.target.dataset.filter)});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setFilter(a.dataset.filter)}));
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('q').value.trim().toLowerCase();render();});
+render();
+</script>
+</body>
+</html>
