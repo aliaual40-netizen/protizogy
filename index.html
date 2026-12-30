@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protizogy — সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট</title>
-<meta name="description" content="Protizogy: বাংলাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্টের আপডেট এক জায়গায়।">
+<title>Protizogy — সরকারি চাকরির সার্কুলার, পরীক্ষার তারিখ, অ্যাডমিট কার্ড, রেজাল্ট ও জব প্রস্তুতি</title>
+<meta name="description" content="Protizogy: বাংলাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড, রেজাল্ট ও জব প্রস্তুতির গাইড এক জায়গায়।">
 <style>
 :root{--green:#0a8a4b;--dark:#075e34;--ink:#17211b;--muted:#5c6b62;--line:#e2eae4;--bg:#f7faf7;--red:#d92d20;--amber:#b54708}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--ink);background:var(--bg)}
@@ -14,107 +14,287 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:0 auto;paddin
 .logo{font-size:28px;font-weight:800;color:var(--green)}.logo span{color:var(--ink)}
 .tag{font-size:12px;color:var(--muted);margin-top:-4px}
 nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;font-weight:600;font-size:15px}
-nav a{padding:6px 2px}nav a:hover{color:var(--green)}
+nav a{padding:6px 2px}nav a:hover,nav a.active{color:var(--green)}
 .hero{background:linear-gradient(120deg,#eaf7ef,#fff);border-bottom:1px solid var(--line)}
 .hero .wrap{padding:36px 16px 28px}
 .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.25;margin:0 0 10px}
 .hero h1 em{color:var(--green);font-style:normal}
-.hero p{color:var(--muted);max-width:640px;line-height:1.7;margin:0 0 18px}
+.hero p{color:var(--muted);max-width:680px;line-height:1.7;margin:0 0 18px}
 .search{display:flex;gap:8px;max-width:620px}
 .search input{flex:1;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
 .search button{background:var(--green);color:#fff;border:0;border-radius:10px;padding:0 20px;font-weight:700;cursor:pointer}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
-.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600;font-family:inherit}
 .chip.active{background:var(--green);color:#fff;border-color:var(--green)}
-.grid{display:grid;grid-template-columns:1fr 320px;gap:22px;padding:18px 0 40px}
+.grid{display:grid;grid-template-columns:1fr 320px;gap:22px;padding:18px 0 10px}
 @media(max-width:820px){.grid{grid-template-columns:1fr}nav{display:none}}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;display:flex;gap:14px}
-.badge{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#eaf7ef;color:var(--dark);display:grid;place-items:center;font-weight:800}
+.badge{flex:0 0 auto;width:52px;height:52px;border-radius:12px;background:#eaf7ef;color:var(--dark);display:grid;place-items:center;font-weight:800;font-size:13px;text-align:center;overflow:hidden}
 .card h3{margin:2px 0 6px;font-size:18px;line-height:1.45}
+.card h3 a:hover{color:var(--green)}
 .meta{color:var(--muted);font-size:14px;line-height:1.6}
 .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:#eaf7ef;color:var(--dark)}
-.pill.exam{background:#eef4ff;color:#1849a9}.pill.result{background:#fff4e5;color:var(--amber)}.pill.admit{background:#f4ebff;color:#6941c6}
+.pill.exam{background:#eef4ff;color:#1849a9}.pill.result{background:#fff4e5;color:var(--amber)}.pill.admit{background:#f4ebff;color:#6941c6}.pill.prep{background:#e6f4ea;color:var(--dark)}
 .deadline{margin-left:auto;text-align:right;flex:0 0 auto}.deadline b{color:var(--red);display:block}
-.side h3{margin:4px 0 12px}.side ol{margin:0;padding-left:20px;line-height:2}
+.side h3{margin:4px 0 12px}.side ol{margin:0;padding-left:20px;line-height:1.55}
+.side li{margin-bottom:10px}.side li a:hover{color:var(--green)}
+.vac{color:var(--muted);font-size:13px;display:block}
 .note{background:#fff;border:1px dashed var(--green);border-radius:14px;padding:16px;color:var(--muted);line-height:1.7;font-size:14px}
-footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px}
-.empty{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+footer{background:var(--dark);color:#dff3e6;padding:22px 0;font-size:14px;margin-top:30px}
+.empty{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
+.prep-section{padding:10px 0 34px}
+.prep-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.prep-head h2{margin:14px 0 4px}.prep-head a{color:var(--green);font-weight:700}
+.prep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:14px}
+.prep-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.prep-card h3{margin:8px 0 8px;font-size:18px;line-height:1.45}
+.prep-card h3 a:hover{color:var(--green)}
+.prep-card p{color:var(--muted);line-height:1.65;margin:0 0 10px;font-size:14px}
+.readmore{color:var(--green);font-weight:700;font-size:14px}
+.article{max-width:820px;margin:0 auto;padding:26px 16px 40px}
+.back{color:var(--green);font-weight:700}
+.article h1{font-size:clamp(24px,4vw,36px);line-height:1.35;margin:12px 0 8px}
+.article .body p{line-height:1.9;font-size:17px;margin:0 0 16px}
+.info-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:20px 0}
+.info-table th,.info-table td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);line-height:1.6}
+.info-table th{width:190px;background:#eaf7ef;color:var(--dark)}
+.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.btn{background:var(--green);color:#fff;border-radius:10px;padding:13px 20px;font-weight:700;display:inline-block}
+.btn.secondary{background:#fff;color:var(--dark);border:1px solid var(--green)}
+.warn{background:#fff8e6;border:1px solid #f2d492;border-radius:14px;padding:14px 16px;line-height:1.7;color:#7a5410}
+.related{margin-top:28px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div><div class="logo">P<span>rotizogy</span></div><div class="tag">সরকারি চাকরির বিশ্বস্ত ঠিকানা</div></div>
-  <nav>
-    <a href="#" data-filter="all">হোম</a><a href="#" data-filter="circular">চাকরির সার্কুলার</a>
-    <a href="#" data-filter="exam">পরীক্ষার তারিখ</a><a href="#" data-filter="admit">অ্যাডমিট কার্ড</a>
-    <a href="#" data-filter="result">রেজাল্ট</a>
+  <div><a href="#home"><div class="logo">P<span>rotizogy</span></div></a><div class="tag">সরকারি চাকরির বিশ্বস্ত ঠিকানা</div></div>
+  <nav id="mainNav">
+    <a href="#home" data-nav="home">হোম</a><a href="#cat/circular" data-nav="circular">চাকরির সার্কুলার</a>
+    <a href="#cat/exam" data-nav="exam">পরীক্ষার তারিখ</a><a href="#cat/admit" data-nav="admit">অ্যাডমিট কার্ড</a>
+    <a href="#cat/result" data-nav="result">রেজাল্ট</a><a href="#prep" data-nav="prep">জব প্রস্তুতি</a>
   </nav>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <h1>সরকারি চাকরি খুঁজুন <em>সহজে</em>,<br>প্রতিদিনের আপডেট একসাথে</h1>
-  <p>সারাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট — যাচাইকৃত তথ্যসহ Protizogy-তে।</p>
-  <form class="search" id="searchForm"><input id="q" type="search" placeholder="পদ, প্রতিষ্ঠান বা কীওয়ার্ড লিখুন..."><button type="submit">খুঁজুন</button></form>
-  <div class="filters" id="filters">
-    <button class="chip active" data-filter="all">সব আপডেট</button>
-    <button class="chip" data-filter="circular">নতুন বিজ্ঞপ্তি</button>
-    <button class="chip" data-filter="exam">পরীক্ষার তারিখ</button>
-    <button class="chip" data-filter="admit">অ্যাডমিট কার্ড</button>
-    <button class="chip" data-filter="result">রেজাল্ট</button>
-  </div>
-</div></section>
+<div id="app"></div>
 
-<main class="wrap grid">
-  <section>
-    <h2>সর্বশেষ আপডেট</h2>
-    <div id="posts"></div>
-    <div class="empty" id="empty">এই ক্যাটাগরিতে এখন কোনো আপডেট নেই। নতুন আপডেট এলে এখানেই দেখা যাবে।</div>
-    <p class="note">অটোমেশন চালু আছে: প্রতি আধা ঘণ্টায় Alljobs by Teletalk থেকে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট নিজে নিজে এখানে আপডেট হয়। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
-  </section>
-  <aside class="side">
-    <div class="card" style="display:block"><h3>🔥 জনপ্রিয় সার্কুলার</h3>
-      <ol><li>প্রাথমিক শিক্ষক নিয়োগ</li><li>বাংলাদেশ ব্যাংক নিয়োগ</li><li>পুলিশ কনস্টেবল নিয়োগ</li><li>NTRCA শিক্ষক নিবন্ধন</li></ol>
-    </div>
-    <div class="card" style="display:block"><h3>কীভাবে আপডেট পাবেন?</h3>
-      <p class="meta">নতুন বিজ্ঞপ্তি এলেই Protizogy-তে ব্লগ আকারে পোস্ট হবে। একই চাকরির পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট এলে ওই পোস্টেই আপডেট যোগ হবে।</p>
-    </div>
-  </aside>
-</main>
-
-<footer><div class="wrap">© Protizogy — সরকারি চাকরির আপডেট প্রতিদিন। তথ্যের উৎস: সংশ্লিষ্ট প্রতিষ্ঠান ও Alljobs by Teletalk।</div></footer>
+<footer><div class="wrap">© Protizogy — সরকারি চাকরির আপডেট ও জব প্রস্তুতি প্রতিদিন। তথ্যের উৎস: সংশ্লিষ্ট প্রতিষ্ঠান ও Alljobs by Teletalk। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</div></footer>
 
 <script>
 let POSTS=[
- {cat:'circular',org:'BIWTC',title:'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশনে Driver পদে নিয়োগ',meta:'পদ: Driver • আবেদন চলমান',deadline:'২৮ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/277?jobId=15884'},
- {cat:'circular',org:'ZPJ',title:'জেলা পরিষদ, জয়পুরহাটে Office Assistant-cum-Computer Typist নিয়োগ',meta:'আবেদন চলমান',deadline:'৩১ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/1047?jobId=15875'},
- {cat:'exam',org:'DLRS',title:'ভূমি রেকর্ড ও জরিপ অধিদপ্তর — অফিস সহায়ক পদের লিখিত পরীক্ষার সময়সূচি',meta:'নোটিশ প্রকাশ: ২৫ নভেম্বর ২০২৬ • আসল পরীক্ষার তারিখ নোটিশের ভেতরে',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
- {cat:'exam',org:'DOF',title:'মৎস্য অধিদপ্তর — নিয়োগ পরীক্ষা স্থগিতের নোটিশ',meta:'নোটিশ প্রকাশ: ১৯ নভেম্বর ২০২৬',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
- {cat:'result',org:'DPP',title:'মুদ্রণ ও প্রকাশনা অধিদপ্তর — লিখিত পরীক্ষার রেজাল্ট',meta:'প্রকাশ: ২ ডিসেম্বর ২০২৬',deadline:'রেজাল্ট দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'},
- {cat:'result',org:'RHD',title:'সড়ক ও জনপথ অধিদপ্তর — সিকিউরিটি সুপারভাইজার (গ্রেড-১৫) চূড়ান্ত ফলাফল',meta:'প্রকাশ: ১৮ নভেম্বর ২০২৬',deadline:'রেজাল্ট দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices'}
+ {id:'job-15884',cat:'circular',org:'BIWTC',org_name:'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশন',post_bn:'ড্রাইভার',post_en:'Driver',title:'বাংলাদেশ অভ্যন্তরীণ নৌপরিবহন কর্পোরেশনে Driver পদে নিয়োগ',meta:'পদ: Driver • আবেদন চলমান',deadline:'২৮ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/277?jobId=15884'},
+ {id:'job-15875',cat:'circular',org:'ZPJ',org_name:'জেলা পরিষদ, জয়পুরহাট',post_bn:'অফিস সহকারী-কাম-কম্পিউটার মুদ্রাক্ষরিক',post_en:'Office Assistant-cum-Computer Typist',title:'জেলা পরিষদ, জয়পুরহাটে Office Assistant-cum-Computer Typist নিয়োগ',meta:'আবেদন চলমান',deadline:'৩১ জানুয়ারি ২০২৭',url:'https://alljobs.teletalk.com.bd/jobs/government/1047?jobId=15875'},
+ {id:'notice-95',cat:'exam',org:'DLRS',org_name:'ভূমি রেকর্ড ও জরিপ অধিদপ্তর',title:'ভূমি রেকর্ড ও জরিপ অধিদপ্তর — অফিস সহায়ক পদের লিখিত পরীক্ষার সময়সূচি',meta:'নোটিশ প্রকাশ: ২৫ নভেম্বর ২০২৬ • আসল পরীক্ষার তারিখ নোটিশের ভেতরে',deadline:'নোটিশ দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices',date:'2026-11-25'},
+ {id:'notice-97',cat:'result',org:'DPP',org_name:'মুদ্রণ ও প্রকাশনা অধিদপ্তর',title:'মুদ্রণ ও প্রকাশনা অধিদপ্তর — লিখিত পরীক্ষার রেজাল্ট',meta:'প্রকাশ: ২ ডিসেম্বর ২০২৬',deadline:'রেজাল্ট দেখুন',url:'https://alljobs.teletalk.com.bd/general-notices',date:'2026-12-02'}
 ];
+let PREP=[
+ {id:'prep-bank',title:'ব্যাংক জব প্রস্তুতি গাইড',category:'ব্যাংক',excerpt:'বাংলাদেশ ব্যাংক ও রাষ্ট্রায়ত্ত ব্যাংকের প্রিলিমিনারি ও লিখিত পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি পরিকল্পনা।',body:'ব্যাংক জবের প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-bcs-preli',title:'বিসিএস প্রিলিমিনারি প্রস্তুতি',category:'বিসিএস',excerpt:'বিসিএস প্রিলিমিনারির বিষয়ভিত্তিক সিলেবাস, বইয়ের তালিকা ও পড়ার রুটিন।',body:'বিসিএস প্রিলিমিনারি প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-primary-teacher',title:'প্রাথমিক শিক্ষক নিয়োগ প্রস্তুতি',category:'শিক্ষক নিয়োগ',excerpt:'সরকারি প্রাথমিক বিদ্যালয়ের সহকারী শিক্ষক নিয়োগ পরীক্ষার প্রস্তুতি কৌশল।',body:'প্রাথমিক শিক্ষক নিয়োগ প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-math-speed',title:'গণিত: স্পিড ও শর্টকাট কৌশল',category:'গণিত',excerpt:'চাকরির পরীক্ষায় দ্রুত গণিত সমাধানের শর্টকাট ও অনুশীলন পদ্ধতি।',body:'গণিতের শর্টকাট কৌশলের বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-english-grammar',title:'ইংরেজি গ্রামার প্রস্তুতি',category:'ইংরেজি',excerpt:'সরকারি চাকরির পরীক্ষার জন্য ইংরেজি গ্রামারের গুরুত্বপূর্ণ টপিক ও প্রস্তুতি।',body:'ইংরেজি গ্রামার প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-bangla-grammar',title:'বাংলা ব্যাকরণ প্রস্তুতি',category:'বাংলা',excerpt:'বাংলা ব্যাকরণ ও সাহিত্য থেকে চাকরির পরীক্ষায় আসা প্রশ্নের প্রস্তুতি।',body:'বাংলা ব্যাকরণ প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-general-knowledge',title:'সাধারণ জ্ঞান: বাংলাদেশ ও আন্তর্জাতিক',category:'সাধারণ জ্ঞান',excerpt:'বাংলাদেশ ও আন্তর্জাতিক সাধারণ জ্ঞানের গুরুত্বপূর্ণ টপিক ও পড়ার কৌশল।',body:'সাধারণ জ্ঞান প্রস্তুতির বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'},
+ {id:'prep-model-test',title:'মডেল টেস্ট ও পরীক্ষার হলের কৌশল',category:'পরীক্ষার কৌশল',excerpt:'মডেল টেস্ট দেওয়ার সঠিক পদ্ধতি ও পরীক্ষার হলে সময় ব্যবস্থাপনা।',body:'মডেল টেস্ট ও পরীক্ষার হলের কৌশলের বিস্তারিত গাইড শীঘ্রই আসছে।',date:'2026-12-30'}
+];
+let FEATURED=[];
 const LABEL={circular:'নতুন বিজ্ঞপ্তি',exam:'পরীক্ষার তারিখ',admit:'অ্যাডমিট কার্ড',result:'রেজাল্ট'};
 let filter='all',query='';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https:\/\/alljobs\.teletalk\.com\.bd\//.test(u||'')?u:'https://alljobs.teletalk.com.bd/';
-function render(){
- const list=POSTS.filter(p=>(filter==='all'||p.cat===filter)&&(!query||(p.title+p.org).toLowerCase().includes(query)));
- document.getElementById('posts').innerHTML=list.map(p=>`
-  <article class="card"><div class="badge">${esc(p.org)}</div>
-   <div><span class="pill ${esc(p.cat)}">${esc(LABEL[p.cat]||p.cat)}</span>
-   <h3><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${esc(p.title)}</a></h3>
-   <div class="meta">${esc(p.meta)}</div></div>
-   <div class="deadline"><span class="meta">শেষ তারিখ / অবস্থা</span><b>${esc(p.deadline)}</b></div>
-  </article>`).join('');
- document.getElementById('empty').style.display=list.length?'none':'block';
+const safeUrl=u=>/^https:\/\/([a-z0-9-]+\.)*teletalk\.com\.bd(\/|$)/.test(u||'')?u:'';
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const BN_MONTHS=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+function bnDate(iso){if(!iso)return '';const p=String(iso).slice(0,10).split('-');if(p.length<3)return iso;return bn(+p[2])+' '+BN_MONTHS[+p[1]-1]+' '+bn(p[0]);}
+const postHref=p=>'#post/'+encodeURIComponent(p.id||'');
+const prepHref=a=>'#prep/'+encodeURIComponent(a.id||'');
+const matches=(text)=>!query||String(text||'').toLowerCase().includes(query);
+
+function postCard(p){
+ return `<article class="card"><div class="badge">${esc(p.org)}</div>
+  <div><span class="pill ${esc(p.cat)}">${esc(LABEL[p.cat]||p.cat)}</span>
+  <h3><a href="${esc(postHref(p))}">${esc(p.title)}</a></h3>
+  <div class="meta">${esc(p.meta)}</div>
+  <a class="readmore" href="${esc(postHref(p))}">বিস্তারিত পড়ুন →</a></div>
+  <div class="deadline"><span class="meta">শেষ তারিখ / অবস্থা</span><b>${esc(p.deadline)}</b></div>
+ </article>`;
 }
-function setFilter(f){filter=f;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));render();}
-document.getElementById('filters').addEventListener('click',e=>{if(e.target.dataset.filter)setFilter(e.target.dataset.filter)});
-document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setFilter(a.dataset.filter)}));
-document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('q').value.trim().toLowerCase();render();});
-render();
-// Automation data: every-30-minutes-updated posts; embedded sample above is the fallback.
+function prepCard(a){
+ return `<article class="prep-card"><span class="pill prep">${esc(a.category||'জব প্রস্তুতি')}</span>
+  <h3><a href="${esc(prepHref(a))}">${esc(a.title)}</a></h3>
+  <p>${esc(a.excerpt)}</p><a class="readmore" href="${esc(prepHref(a))}">বিস্তারিত পড়ুন →</a></article>`;
+}
+function popularList(){
+ const byId={};POSTS.forEach(p=>byId[p.id]=p);
+ const picked=[],seen=new Set();
+ FEATURED.forEach(id=>{const p=byId[id];if(p&&!seen.has(id)){picked.push({...p,_featured:true});seen.add(id);}});
+ const big=POSTS.filter(p=>p.cat==='circular'&&(p.vacancy||0)>50&&!seen.has(p.id))
+   .sort((a,b)=>(b.vacancy||0)-(a.vacancy||0));
+ big.forEach(p=>{if(picked.length<8&&!seen.has(p.id)){picked.push(p);seen.add(p.id);}});
+ let fallback=false;
+ if(!picked.length){
+   fallback=true;
+   POSTS.filter(p=>p.cat==='circular').slice(0,8).forEach(p=>picked.push(p));
+ }
+ return {items:picked.slice(0,8),fallback};
+}
+function sidebarHtml(){
+ const pop=popularList();
+ const items=pop.items.map(p=>`<li><a href="${esc(postHref(p))}">${p._featured?'⭐ ':''}${esc(p.title)}</a>
+   <span class="vac">${p._featured?'নির্বাচিত • ':''}${p.vacancy?'শূন্যপদ: '+bn(p.vacancy)+'টি • ':''}শেষ তারিখ: ${esc(p.deadline)}</span></li>`).join('');
+ return `<aside class="side">
+  <div class="card" style="display:block"><h3>🔥 জনপ্রিয় সার্কুলার</h3>
+   ${pop.fallback?'<p class="meta">৫০-এর বেশি শূন্যপদের চলমান সার্কুলার এখন নেই, তাই সাম্প্রতিক সার্কুলার দেখানো হচ্ছে।</p>':''}
+   <ol>${items||'<li>এখন কোনো সার্কুলার নেই।</li>'}</ol></div>
+  <div class="card" style="display:block"><h3>📚 জব প্রস্তুতি</h3>
+   <ol>${PREP.slice(0,5).map(a=>`<li><a href="${esc(prepHref(a))}">${esc(a.title)}</a></li>`).join('')}</ol>
+   <a class="readmore" href="#prep">সব প্রস্তুতি গাইড →</a></div>
+  <div class="card" style="display:block"><h3>কীভাবে আপডেট পাবেন?</h3>
+   <p class="meta">নতুন বিজ্ঞপ্তি এলেই Protizogy-তে ব্লগ আকারে পোস্ট হবে। হেডলাইনে ক্লিক করলেই বিস্তারিত, অফিসিয়াল PDF ও আবেদনের লিংক পাবেন।</p></div>
+ </aside>`;
+}
+function heroHtml(){
+ const chips=[['all','সব আপডেট'],['circular','নতুন বিজ্ঞপ্তি'],['exam','পরীক্ষার তারিখ'],['admit','অ্যাডমিট কার্ড'],['result','রেজাল্ট']];
+ return `<section class="hero"><div class="wrap">
+  <h1>সরকারি চাকরি খুঁজুন <em>সহজে</em>,<br>সার্কুলার আর প্রস্তুতি একসাথে</h1>
+  <p>সারাদেশের সরকারি ও ব্যাংক চাকরির নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্টের পাশাপাশি জব প্রস্তুতির গাইড — সবই Protizogy-তে।</p>
+  <form class="search" id="searchForm"><input id="q" type="search" placeholder="পদ, প্রতিষ্ঠান, প্রস্তুতির বিষয় বা কীওয়ার্ড লিখুন..." value="${esc(query)}"><button type="submit">খুঁজুন</button></form>
+  <div class="filters" id="filters">${chips.map(([f,l])=>`<button class="chip ${filter===f?'active':''}" data-filter="${f}">${l}</button>`).join('')}
+   <a class="chip" href="#prep">📚 জব প্রস্তুতি</a></div>
+ </div></section>`;
+}
+function homeHtml(){
+ const list=POSTS.filter(p=>(filter==='all'||p.cat===filter)&&matches(p.title+' '+p.org+' '+(p.org_name||'')+' '+(p.post_bn||'')));
+ const prepList=PREP.filter(a=>matches(a.title+' '+a.category+' '+a.excerpt));
+ return heroHtml()+`<main class="wrap">
+  <div class="grid"><section>
+   <h2>${filter==='all'?'সর্বশেষ আপডেট':esc(LABEL[filter]||'আপডেট')}</h2>
+   <div>${list.map(postCard).join('')||'<div class="empty">এই ক্যাটাগরিতে এখন কোনো আপডেট নেই। নতুন আপডেট এলে এখানেই দেখা যাবে।</div>'}</div>
+   <p class="note">অটোমেশন চালু আছে: প্রতি আধা ঘণ্টায় Alljobs by Teletalk থেকে নতুন বিজ্ঞপ্তি, পরীক্ষার তারিখ, অ্যাডমিট কার্ড ও রেজাল্ট নিজে নিজে এখানে আপডেট হয়। আবেদনের আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।</p>
+  </section>${sidebarHtml()}</div>
+  <section class="prep-section">
+   <div class="prep-head"><h2>📚 জব প্রস্তুতি</h2><a href="#prep">সব গাইড দেখুন →</a></div>
+   <p class="meta">সার্কুলারের পাশাপাশি প্রস্তুতিও সমান গুরুত্বপূর্ণ — ব্যাংক, বিসিএস, প্রাথমিক শিক্ষকসহ সব পরীক্ষার গাইড।</p>
+   <div class="prep-grid">${prepList.map(prepCard).join('')||'<div class="empty">খোঁজা বিষয়ে কোনো প্রস্তুতি গাইড পাওয়া যায়নি।</div>'}</div>
+  </section></main>`;
+}
+function writeup(p){
+ const org=p.org_name||p.org||'সংশ্লিষ্ট প্রতিষ্ঠান';
+ const paras=[];
+ if(p.cat==='circular'){
+  const post=p.post_bn||p.post_en||'বিভিন্ন পদে';
+  paras.push(`${org}-এ ${post} পদে নিয়োগের বিজ্ঞপ্তি প্রকাশিত হয়েছে। সরকারি চাকরিপ্রার্থীদের জন্য এটি একটি গুরুত্বপূর্ণ সুযোগ, তাই যোগ্যতা থাকলে সময়মতো আবেদন করে ফেলুন।`);
+  if(p.vacancy)paras.push(`এই বিজ্ঞপ্তিতে মোট শূন্যপদ ${bn(p.vacancy)}টি। পদসংখ্যা বেশি হলে প্রতিযোগিতা তুলনামূলক কম থাকে, তাই প্রস্তুতি নিয়ে আবেদন করলে সুযোগ পাওয়ার সম্ভাবনা বাড়ে।`);
+  if(p.application_start)paras.push(`অনলাইনে আবেদন শুরু হয়েছে ${p.application_start} থেকে।`);
+  paras.push(`আবেদনের শেষ তারিখ ${p.deadline}। শেষ দিনের জন্য অপেক্ষা না করে আগেভাগে আবেদন সম্পন্ন করুন, কারণ শেষ সময়ে সার্ভারে চাপ বেড়ে আবেদন জমা দিতে সমস্যা হতে পারে।`);
+  paras.push(`আবেদন করতে হবে অনলাইনে, অফিসিয়াল আবেদন পেজ থেকে। আবেদনের আগে অফিসিয়াল বিজ্ঞপ্তি ভালোভাবে পড়ে শিক্ষাগত যোগ্যতা, বয়সসীমা, আবেদন ফি ও প্রয়োজনীয় কাগজপত্র যাচাই করে নিন। Protizogy-র জব প্রস্তুতি বিভাগে পরীক্ষার প্রস্তুতির গাইডও পাবেন।`);
+ }else if(p.cat==='exam'){
+  paras.push(`${org}-এর নিয়োগ পরীক্ষা সংক্রান্ত নতুন নোটিশ প্রকাশিত হয়েছে: ${p.title}`);
+  paras.push(`নোটিশটি প্রকাশিত হয়েছে ${bnDate(p.date)||'সম্প্রতি'}। পরীক্ষার আসল তারিখ, সময় ও কেন্দ্রের তথ্য অফিসিয়াল নোটিশের ভেতরে দেওয়া আছে — নিচের অফিসিয়াল PDF/নোটিশ খুলে নিজের রোল অনুযায়ী তথ্য যাচাই করুন।`);
+  paras.push(`পরীক্ষার আগে অ্যাডমিট কার্ড, জাতীয় পরিচয়পত্রসহ প্রয়োজনীয় কাগজপত্র গুছিয়ে রাখুন এবং কেন্দ্রে পৌঁছানোর পরিকল্পনা আগেই করে নিন।`);
+ }else if(p.cat==='admit'){
+  paras.push(`${org}-এর অ্যাডমিট কার্ড সংক্রান্ত নোটিশ প্রকাশিত হয়েছে: ${p.title}`);
+  paras.push(`নোটিশটি প্রকাশিত হয়েছে ${bnDate(p.date)||'সম্প্রতি'}। অ্যাডমিট কার্ড ডাউনলোডের নিয়ম ও শেষ সময় অফিসিয়াল নোটিশে দেওয়া আছে — নিচের লিংক থেকে যাচাই করে সময়মতো ডাউনলোড ও প্রিন্ট করে রাখুন।`);
+ }else if(p.cat==='result'){
+  paras.push(`${org}-এর পরীক্ষার ফলাফল প্রকাশিত হয়েছে: ${p.title}`);
+  paras.push(`ফলাফল প্রকাশিত হয়েছে ${bnDate(p.date)||'সম্প্রতি'}। উত্তীর্ণ প্রার্থীদের তালিকা ও পরবর্তী ধাপের নির্দেশনা অফিসিয়াল নোটিশ/PDF-এ দেওয়া আছে — নিচের লিংক থেকে নিজের রোল নম্বর যাচাই করুন।`);
+  paras.push(`উত্তীর্ণ হলে পরবর্তী ধাপের (লিখিত/মৌখিক/কাগজপত্র যাচাই) তারিখের দিকে নজর রাখুন, Protizogy-তে আপডেট এলেই জানতে পারবেন।`);
+ }else{
+  paras.push(`${org}-এর নতুন নোটিশ: ${p.title}`);
+  paras.push(`বিস্তারিত জানতে নিচের অফিসিয়াল লিংক দেখুন।`);
+ }
+ if(p.notice_desc&&p.notice_desc.length>20&&!paras.join(' ').includes(p.notice_desc.slice(0,40)))
+  paras.push(p.notice_desc);
+ return paras;
+}
+function postDetailHtml(p){
+ if(!p)return `<main class="article"><a class="back" href="#home">← হোমে ফিরুন</a><h1>পোস্টটি পাওয়া যায়নি</h1><p class="meta">হয়তো পোস্টটি সরিয়ে ফেলা হয়েছে। হোমপেজ থেকে সর্বশেষ আপডেট দেখুন।</p></main>`;
+ const org=p.org_name||p.org||'';
+ const rows=[];
+ if(org)rows.push(['প্রতিষ্ঠান',org]);
+ if(p.post_bn||p.post_en)rows.push(['পদ',(p.post_bn||'')+(p.post_en&&p.post_en!==p.post_bn?' ('+p.post_en+')':'')]);
+ if(p.vacancy)rows.push(['শূন্যপদ',bn(p.vacancy)+'টি']);
+ if(p.application_start)rows.push(['আবেদন শুরু',p.application_start]);
+ if(p.cat==='circular')rows.push(['আবেদনের শেষ তারিখ',p.deadline]);
+ if(p.date)rows.push(['প্রকাশের তারিখ',bnDate(p.date)]);
+ rows.push(['ক্যাটাগরি',LABEL[p.cat]||p.cat]);
+ const pdf=safeUrl(p.pdf_url),att=safeUrl(p.attachment_url),apply=safeUrl(p.apply_url),official=safeUrl(p.url);
+ const btns=[];
+ if(pdf)btns.push(`<a class="btn" href="${esc(pdf)}" target="_blank" rel="noopener">অফিসিয়াল বিজ্ঞপ্তির PDF দেখুন</a>`);
+ else if(att)btns.push(`<a class="btn" href="${esc(att)}" target="_blank" rel="noopener">অফিসিয়াল নোটিশের ফাইল দেখুন</a>`);
+ if(apply)btns.push(`<a class="btn" href="${esc(apply)}" target="_blank" rel="noopener">অনলাইনে আবেদন করুন</a>`);
+ if(official)btns.push(`<a class="btn ${btns.length?'secondary':''}" href="${esc(official)}" target="_blank" rel="noopener">${p.cat==='circular'?'অফিসিয়াল বিজ্ঞপ্তি দেখুন':'অফিসিয়াল নোটিশ পেজ'}</a>`);
+ const related=POSTS.filter(x=>x.id!==p.id&&(x.org===p.org||x.cat===p.cat)).slice(0,4);
+ return `<main class="article">
+  <a class="back" href="#home">← সব আপডেটে ফিরুন</a>
+  <h1>${esc(p.title)}</h1>
+  <p class="meta"><span class="pill ${esc(p.cat)}">${esc(LABEL[p.cat]||p.cat)}</span>
+   ${org?' • '+esc(org):''}${p.date?' • প্রকাশ: '+esc(bnDate(p.date)):''}</p>
+  <div class="body">${writeup(p).map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  <table class="info-table">${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+  <div class="btns">${btns.join('')}</div>
+  <p class="warn">⚠️ আবেদন/পরীক্ষার আগে অবশ্যই অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন। শিক্ষাগত যোগ্যতা, বয়সসীমা ও ফি সংক্রান্ত চূড়ান্ত তথ্য অফিসিয়াল বিজ্ঞপ্তিতেই থাকবে।</p>
+  ${related.length?`<section class="related"><h2>সম্পর্কিত আপডেট</h2>${related.map(postCard).join('')}</section>`:''}
+ </main>`;
+}
+function prepListHtml(){
+ const list=PREP.filter(a=>matches(a.title+' '+a.category+' '+a.excerpt));
+ return `<main class="wrap"><section class="prep-section">
+  <a class="back" href="#home">← হোমে ফিরুন</a>
+  <div class="prep-head"><h2>📚 জব প্রস্তুতি</h2></div>
+  <p class="meta">ব্যাংক, বিসিএস, প্রাথমিক শিক্ষক, গণিত, ইংরেজি, বাংলা, সাধারণ জ্ঞান — সব পরীক্ষার প্রস্তুতি গাইড এক জায়গায়।</p>
+  <form class="search" id="searchForm" style="margin:16px 0"><input id="q" type="search" placeholder="প্রস্তুতির বিষয় খুঁজুন..." value="${esc(query)}"><button type="submit">খুঁজুন</button></form>
+  <div class="prep-grid">${list.map(prepCard).join('')||'<div class="empty">কোনো প্রস্তুতি গাইড পাওয়া যায়নি।</div>'}</div>
+ </section></main>`;
+}
+function prepDetailHtml(a){
+ if(!a)return `<main class="article"><a class="back" href="#prep">← জব প্রস্তুতিতে ফিরুন</a><h1>গাইডটি পাওয়া যায়নি</h1></main>`;
+ const paras=String(a.body||'').split(/\n\s*\n/).filter(Boolean);
+ const others=PREP.filter(x=>x.id!==a.id).slice(0,4);
+ return `<main class="article">
+  <a class="back" href="#prep">← সব প্রস্তুতি গাইড</a>
+  <h1>${esc(a.title)}</h1>
+  <p class="meta"><span class="pill prep">${esc(a.category||'জব প্রস্তুতি')}</span>${a.date?' • প্রকাশ: '+esc(bnDate(a.date)):''}</p>
+  <div class="body">${paras.map(t=>`<p>${esc(t).replace(/\n/g,'<br>')}</p>`).join('')}</div>
+  <section class="related"><h2>আরও প্রস্তুতি গাইড</h2><div class="prep-grid">${others.map(prepCard).join('')}</div></section>
+ </main>`;
+}
+function route(){
+ const hash=location.hash.replace(/^#/,'')||'home';
+ const parts=hash.split('/');
+ let html='',navKey='home',title='Protizogy — সরকারি চাকরির সার্কুলার ও জব প্রস্তুতি';
+ if(parts[0]==='post'){
+   const p=POSTS.find(x=>x.id===decodeURIComponent(parts[1]||''));
+   html=postDetailHtml(p);navKey=p?p.cat:'home';if(p)title=p.title+' | Protizogy';
+ }else if(parts[0]==='prep'&&parts[1]){
+   const a=PREP.find(x=>x.id===decodeURIComponent(parts[1]));
+   html=prepDetailHtml(a);navKey='prep';if(a)title=a.title+' | Protizogy জব প্রস্তুতি';
+ }else if(parts[0]==='prep'){
+   html=prepListHtml();navKey='prep';title='জব প্রস্তুতি | Protizogy';
+ }else if(parts[0]==='cat'&&LABEL[parts[1]]){
+   filter=parts[1];html=homeHtml();navKey=parts[1];
+ }else{
+   if(parts[0]==='home')filter=filter; // keep chip filter on home
+   html=homeHtml();navKey=filter==='all'?'home':filter;
+ }
+ document.getElementById('app').innerHTML=html;
+ document.title=title;
+ document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active',a.dataset.nav===navKey));
+ const form=document.getElementById('searchForm');
+ if(form)form.addEventListener('submit',e=>{e.preventDefault();query=document.getElementById('q').value.trim().toLowerCase();route();});
+ const filters=document.getElementById('filters');
+ if(filters)filters.addEventListener('click',e=>{if(e.target.dataset.filter){filter=e.target.dataset.filter;route();}});
+}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+route();
+// Automation data (updated every 30 minutes); embedded samples are the fallback.
 fetch('data/posts.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
- if(Array.isArray(data)&&data.length){POSTS=data;render();}
+ if(Array.isArray(data)&&data.length){POSTS=data;route();}
+}).catch(()=>{});
+fetch('data/prep.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ if(Array.isArray(data)&&data.length){PREP=data;route();}
+}).catch(()=>{});
+fetch('data/featured.json').then(r=>r.ok?r.json():Promise.reject()).then(data=>{
+ if(Array.isArray(data)){FEATURED=data;route();}
 }).catch(()=>{});
 </script>
 </body>
